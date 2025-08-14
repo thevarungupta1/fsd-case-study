@@ -70,20 +70,13 @@ fullstack-aws-alb/
   - Install updates
   - Pull containers
 
-## 3) App Code (Minimal but Real)
+## 3) App Code
 ## 3.1 Node/Express API (backend)
 
 `backend/server.js`
 
 ```yaml
-const express = require('express');
-const app = express();
-const PORT = process.env.PORT || 3000;
-
-app.get('/health', (_, res) => res.status(200).send('OK'));
-app.get('/api/hello', (_, res) => res.json({ message: 'Hello from private API!' }));
-
-app.listen(PORT, () => console.log(`API listening on ${PORT}`));
+// write code here
 ```
 
 `backend/package.json`
@@ -101,77 +94,26 @@ app.listen(PORT, () => console.log(`API listening on ${PORT}`));
 `backend/Dockerfile`
 
 ```yaml
-FROM node:20-alpine
-WORKDIR /app
-COPY package*.json ./
-RUN npm ci --only=production
-COPY . .
-ENV PORT=3000
-EXPOSE 3000
-CMD ["npm", "start"]
+// write code here
 ```
 
 ## 3.2 React UI (frontend)
 
 `frontend/src/App.jsx`
 ```yaml
-import { useEffect, useState } from 'react';
-
-export default function App() {
-  const [msg, setMsg] = useState('Loading...');
-  useEffect(() => {
-    // same-origin call: ALB routes /api/* to backend target group
-    fetch('/api/hello')
-      .then(r => r.json())
-      .then(d => setMsg(d.message))
-      .catch(() => setMsg('Error calling API'));
-  }, []);
-  return (
-    <main style={{ fontFamily: 'Inter, system-ui', padding: 24 }}>
-      <h1>React + Node on AWS</h1>
-      <p>{msg}</p>
-    </main>
-  );
-}
+// write code here
 ```
 
 `frontend/package.json (using Vite for speed)`
 ```yaml
-{
-  "name": "react-frontend",
-  "version": "1.0.0",
-  "private": true,
-  "scripts": { "dev": "vite", "build": "vite build", "preview": "vite preview" },
-  "dependencies": { "react": "^18.3.1", "react-dom": "^18.3.1" },
-  "devDependencies": { "vite": "^5.3.3", "@vitejs/plugin-react": "^4.3.1" }
-}
+// write code here
 ```
 
-`frontend/vite.config.js`
-```yaml
-import { defineConfig } from 'vite';
-import react from '@vitejs/plugin-react';
-export default defineConfig({ plugins: [react()] });
-```
 
 `frontend/Dockerfile (multi-stage, serve via Nginx)`
 
 ```yaml
-# Build stage
-FROM node:20-alpine as build
-WORKDIR /app
-COPY package*.json ./
-RUN npm ci
-COPY . .
-RUN npm run build
-
-# Runtime stage
-FROM nginx:1.27-alpine
-COPY --from=build /app/dist /usr/share/nginx/html
-# health and caching tweaks
-RUN sed -i 's/try_files.*/try_files $uri $uri\/ \/index.html;/' /etc/nginx/conf.d/default.conf
-EXPOSE 80
-CMD ["nginx","-g","daemon off;"]
+// write code here
 ```
 
 *(Optional) Local dev with a docker-compose.yml to verify end-to-end before AWS.*
